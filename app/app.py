@@ -1,9 +1,11 @@
 import streamlit as st
 import pickle
+from pathlib import Path
 
-# Load saved model
-model = pickle.load(open("models/phishing_model.pkl", "rb"))
-vectorizer = pickle.load(open("models/tfidf_vectorizer.pkl", "rb"))
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+model = pickle.load(open(BASE_DIR / "models" / "phishing_model.pkl", "rb"))
+vectorizer = pickle.load(open(BASE_DIR / "models" / "tfidf_vectorizer.pkl", "rb"))
 
 st.set_page_config(
     page_title="AI Phishing Email Detector",
