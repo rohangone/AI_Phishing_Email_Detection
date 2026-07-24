@@ -2,7 +2,7 @@
 # AI Phishing Email Detection Using NLP
 # Step 9 : Save Best Model
 # ==========================================
-
+from pathlib import Path
 import pandas as pd
 import pickle
 
@@ -14,9 +14,10 @@ from sklearn.ensemble import RandomForestClassifier
 # Load Dataset
 # -------------------------
 
-df = pd.read_csv("dataset/cleaned_dataset.csv")
+BASE_DIR = Path(__file__).resolve().parent.parent
+df = pd.read_csv(BASE_DIR / "dataset" / "final_dataset.csv")
 
-df = df.dropna(subset=["clean_text"])
+df = df.dropna(subset=["text"])
 
 # -------------------------
 # TF-IDF
@@ -24,7 +25,7 @@ df = df.dropna(subset=["clean_text"])
 
 vectorizer = TfidfVectorizer(max_features=5000)
 
-X = vectorizer.fit_transform(df["clean_text"])
+X = vectorizer.fit_transform(df["text"])
 
 y = df["label"]
 
@@ -58,10 +59,7 @@ print("Training Completed!")
 
 # -------------------------
 # Save Model
-# -------------------------
-
-pickle.dump(model, open("models/phishing_model.pkl", "wb"))
-
-pickle.dump(vectorizer, open("models/tfidf_vectorizer.pkl", "wb"))
+# -------------------------pickle.dump(model, open(BASE_DIR / "models" / "phishing_model.pkl", "wb"))
+pickle.dump(vectorizer, open(BASE_DIR / "models" / "tfidf_vectorizer.pkl", "wb"))
 
 print("\nModel Saved Successfully!")
